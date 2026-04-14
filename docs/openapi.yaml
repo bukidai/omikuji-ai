@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Omikuji API
+  version: 1.0.0
+  description: おみくじを引くためのシンプルなAPI
+paths:
+  /omikuji:
+    get:
+      summary: おみくじ一覧の取得
+      description: 用意されているおみくじの種類（運勢）一覧を取得します。
+      responses:
+        '200':
+          description: おみくじ一覧の取得成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Omikuji'
+  /omikuji/random:
+    get:
+      summary: ランダムなおみくじの取得
+      description: おみくじを引いて、ランダムな結果を1件返します。取得確率はすべて均等になります。ステートレスに実行されます。
+      responses:
+        '200':
+          description: おみくじ取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Omikuji'
+
+components:
+  schemas:
+    Omikuji:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: おみくじの固有ID
+          example: 1
+        name:
+          type: string
+          description: 運勢の名前（大吉、中吉、吉、凶など）
+          example: 大吉
+        description:
+          type: string
+          description: 全体的な説明やメッセージ
+          example: これまで努力してきたことが実を結ぶでしょう。
